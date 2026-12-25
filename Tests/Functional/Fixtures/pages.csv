@@ -1,0 +1,25 @@
+"be_users",,,,,,,,,,,,,,
+,"uid","pid","username","admin","usergroup","deleted","workspace_perms",,,,,,,
+,1,0,"admin",1,"",0,1,,,,,,,
+,2,0,"editor",0,"1",0,1,,,,,,,
+"be_groups",,,,,,,,,,,,,,
+,"uid","pid","title","db_mountpoints","tables_modify","non_exclude_fields","workspace_perms",,,,,,,
+,1,0,"Editors","1","pages","pages:tx_crosssitehreflang_pages",1,,,,,,,
+"sys_workspace",,,,,,,,,,,,,,
+,"uid","pid","title","adminusers","members",,,,,,,,,
+,1,0,"Workspace","be_users_1","be_users_2",,,,,,,,,
+"pages",,,,,,,,,,,,,,
+,"uid","pid","title","slug","is_siteroot","sys_language_uid","l10n_parent","hidden","no_index","canonical_link","perms_userid","perms_user","perms_everybody","doktype"
+,1,0,"EN root","/",1,0,0,0,0,"",2,31,0,1
+,2,1,"About","/about",0,0,0,0,0,"",2,31,0,1
+,3,1,"À propos","/about",0,1,2,0,0,"",2,31,0,1
+,4,1,"Untranslated","/untranslated",0,0,0,0,0,"",2,31,0,1
+,100,0,"DE root","/",1,0,0,0,0,"",1,31,0,1
+,102,100,"Über uns","/ueber",0,0,0,0,0,"",1,31,0,1
+,200,0,"DA root","/",1,0,0,0,0,"",1,31,0,1
+,202,200,"Om os","/om",0,0,0,0,0,"",1,31,0,1
+,203,200,"Hidden","/hidden",0,0,0,1,0,"",1,31,0,1
+,204,200,"No index","/noindex",0,0,0,0,1,"",1,31,0,1
+,205,200,"Canonical","/canonical",0,0,0,0,0,"https://example.com/",1,31,0,1
+,300,0,"AT root","/",1,0,0,0,0,"",1,31,0,1
+,302,300,"Über uns (AT)","/ueber",0,0,0,0,0,"",1,31,0,1

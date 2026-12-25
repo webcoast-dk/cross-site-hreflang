@@ -1,0 +1,11 @@
+categories:
+   crossSiteHreflang:
+      label: 'Cross-site hreflang'
+
+settings:
+   crossSiteHreflang.xDefault:
+      label: 'x-default link'
+      description: '"core" keeps the x-default link of TYPO3 (default language of the current site), "none" removes it, a site identifier points it to the page of that site in its default language.'
+      category: crossSiteHreflang
+      type: string
+      default: 'core'

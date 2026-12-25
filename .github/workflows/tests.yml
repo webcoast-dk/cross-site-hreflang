@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+   push:
+   pull_request:
+
+jobs:
+   tests:
+      name: TYPO3 ${{ matrix.typo3 }}, PHP ${{ matrix.php }}
+      runs-on: ubuntu-latest
+      strategy:
+         fail-fast: false
+         matrix:
+            typo3: ['^13.4', '^14.3']
+            php: ['8.2', '8.3', '8.4', '8.5']
+      steps:
+         -  uses: actions/checkout@v7
+         -  uses: shivammathur/setup-php@v2
+            with:
+               php-version: ${{ matrix.php }}
+               extensions: intl, pdo_sqlite
+               coverage: none
+         -  run: composer require --no-update "typo3/cms-core:${{ matrix.typo3 }}" "typo3/cms-backend:${{ matrix.typo3 }}" "typo3/cms-frontend:${{ matrix.typo3 }}" "typo3/cms-seo:${{ matrix.typo3 }}"
+         -  run: composer require --dev --no-update "typo3/cms-workspaces:${{ matrix.typo3 }}"
+         -  run: composer update --no-progress
+         -  run: composer test:unit
+         -  run: composer test:functional

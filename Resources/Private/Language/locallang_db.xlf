@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:cross_site_hreflang/Resources/Private/Language/locallang_db.xlf" date="2026-12-25T00:00:00Z" product-name="cross_site_hreflang">
+        <body>
+            <trans-unit id="pages.palette.cross_site_hreflang">
+                <source>Language versions on other sites (hreflang)</source>
+            </trans-unit>
+            <trans-unit id="pages.tx_crosssitehreflang_pages">
+                <source>Same page on other sites</source>
+            </trans-unit>
+            <trans-unit id="pages.tx_crosssitehreflang_pages.description">
+                <source>Pages of other sites with the same content in another language. The link is added to the selected pages as well, and pages linked with them belong to the same group.</source>
+            </trans-unit>
+            <trans-unit id="pages.tx_crosssitehreflang_info">
+                <source>Resulting hreflang links</source>
+            </trans-unit>
+            <trans-unit id="info.notSaved">
+                <source>Save the page to see the hreflang links.</source>
+            </trans-unit>
+            <trans-unit id="info.noRelations">
+                <source>This page is not linked with pages of other sites.</source>
+            </trans-unit>
+            <trans-unit id="info.page">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="info.site">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="info.hreflang">
+                <source>hreflang</source>
+            </trans-unit>
+            <trans-unit id="info.currentPage">
+                <source>this page</source>
+            </trans-unit>
+            <trans-unit id="info.notAvailable">
+                <source>not available (hidden, not translated, no index or canonical URL)</source>
+            </trans-unit>
+            <trans-unit id="info.sameSite">
+                <source>Ignored: the page belongs to the same site as this page.</source>
+            </trans-unit>
+            <trans-unit id="info.noSite">
+                <source>Ignored: the page doesn't belong to a site.</source>
+            </trans-unit>
+            <trans-unit id="info.conflict">
+                <source>Not output: the code is used by more than one page.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

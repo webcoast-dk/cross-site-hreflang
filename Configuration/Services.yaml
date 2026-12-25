@@ -1,0 +1,17 @@
+services:
+   _defaults:
+      autowire: true
+      autoconfigure: true
+      public: false
+
+   WEBcoast\CrossSiteHreflang\:
+      resource: '../Classes/*'
+
+   # Instantiated by the DataHandler with GeneralUtility::makeInstance(); shared, so the changes found before saving
+   # are still known afterwards
+   WEBcoast\CrossSiteHreflang\Hook\SynchronizeRelationsHook:
+      public: true
+
+   WEBcoast\CrossSiteHreflang\Form\Element\RelatedPagesInfoElement:
+      public: true
+      shared: false
