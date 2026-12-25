@@ -156,4 +156,25 @@ final class FrontendTest extends AbstractCrossSiteHreflangTestCase
         self::assertSame(['de' => self::DE, 'en' => self::EN, 'fr' => self::FR], $this->hreflangs(self::DE, $workspace));
         self::assertSame(['de' => self::DE, 'en' => self::EN, 'fr' => self::FR, 'x-default' => self::EN], $this->hreflangs(self::EN, $workspace));
     }
+
+    #[Test]
+    public function pagesCreatedInTheWorkspaceAreLinkedInThePreview(): void
+    {
+        $this->get(ConnectionPool::class)->getConnectionForTable('pages')->insert('pages', [
+            'uid' => 1103, 'pid' => 100, 'title' => 'Neu', 'slug' => '/neu', 'doktype' => 1,
+            't3ver_oid' => 0, 't3ver_wsid' => 1, 't3ver_state' => 1, 'perms_userid' => 1, 'perms_user' => 31,
+        ]);
+        $this->relate(1103, 2);
+        // The synchronisation creates a version of the other page with the relation back
+        $this->get(ConnectionPool::class)->getConnectionForTable('pages')->insert('pages', [
+            'uid' => 1002, 'pid' => 1, 'title' => 'About', 'slug' => '/about', 'doktype' => 1,
+            't3ver_oid' => 2, 't3ver_wsid' => 1, 'perms_userid' => 1, 'perms_user' => 31,
+        ]);
+        $this->relate(1002, 1103);
+        $workspace = (new InternalRequestContext())->withBackendUserId(1)->withWorkspaceId(1);
+
+        self::assertSame(['en' => self::EN, 'fr' => self::FR, 'x-default' => self::EN], $this->hreflangs(self::EN));
+        self::assertSame(['de' => 'https://de.example.com/neu', 'en' => self::EN, 'fr' => self::FR, 'x-default' => self::EN], $this->hreflangs(self::EN, $workspace));
+        self::assertSame(['de' => 'https://de.example.com/neu', 'en' => self::EN, 'fr' => self::FR], $this->hreflangs('https://de.example.com/neu', $workspace));
+    }
 }
